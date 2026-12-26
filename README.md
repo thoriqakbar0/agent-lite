@@ -68,7 +68,14 @@ EOF
 
 ### 4. Browse it
 
-Return to the `agent-lite` directory in the first terminal. Point Agent Lite at the Camofox checkout and open the page:
+Return to the `agent-lite` directory in the first terminal. Clear these settings there. Agent Lite refuses to open Camofox when a proxy is set, and `AGENT_BROWSER_EXECUTABLE_PATH` would replace the Camofox path that you set next:
+
+```bash
+unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+unset AGENT_BROWSER_PROXY AGENT_BROWSER_EXECUTABLE_PATH
+```
+
+Point Agent Lite at the Camofox checkout and open the page:
 
 ```bash
 export AGENT_BROWSER_CAMOFOX_EXECUTABLE="$PWD/../camofox-browser/bin/camofox-browser.js"
@@ -78,7 +85,7 @@ export AGENT_BROWSER_SESSION=agent-lite-demo
 ./bin/agent-browser.js snapshot
 ```
 
-The separate session name matters if you also use upstream `agent-browser`. Agent Lite restarts a running session that has the same name and a different version.
+The separate session name matters if you also use upstream `agent-browser`. Agent Lite restarts a running session that has the same name and a different version. If `open` fails, change `AGENT_BROWSER_SESSION` to a new name after you fix the cause, because the old session keeps its original settings.
 
 The snapshot lists the page and gives each control a reference:
 
@@ -136,7 +143,9 @@ Keep `AGENT_BROWSER_CAMOFOX_EXECUTABLE` set, or see [Camofox discovery](#camofox
 | Back, forward, and reload | Supported |
 | Session cleanup and owned-server shutdown | Supported |
 
-Snapshot selector, depth, and URL filtering are not supported yet. Other unavailable operations fail explicitly instead of changing browser behavior behind the caller’s back. Some of them, such as `get text`, currently report `Browser not launched` even though the session is open.
+Snapshot selector, depth, and URL filtering are not supported yet and return an error. Other unavailable operations, such as `get text`, also fail. They may report `Browser not launched` even though the session is open.
+
+Some options are currently ignored without an error. `snapshot -i` and `snapshot -c` print the full snapshot. `screenshot --full` and `screenshot @e2` save only the visible page area.
 
 Headed mode, extensions, storage state, proxies, and allowed domains do not work with Camofox. For those, select Chrome with `--engine chrome`. Chrome needs its own browser, either an installed copy or one from `agent-browser install`.
 
@@ -157,7 +166,7 @@ Each Agent Lite session owns one Camofox user identity and tab. When Agent Lite 
 Agent Lite resolves Camofox in this order:
 
 1. Attach to `AGENT_BROWSER_CAMOFOX_URL` when it is set.
-2. Launch the path given with `--executable-path`.
+2. Launch the path given with `--executable-path` or `AGENT_BROWSER_EXECUTABLE_PATH`.
 3. Launch `AGENT_BROWSER_CAMOFOX_EXECUTABLE` when it is set.
 4. Launch a `camofox-browser` executable beside the `agent-browser` binary.
 5. Launch `camofox-browser` from `PATH`.
