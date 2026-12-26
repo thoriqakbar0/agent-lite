@@ -19,7 +19,7 @@ Agent Lite uses [Camofox](https://github.com/jo-inc/camofox-browser) as its defa
 - A [Rust toolchain](https://rustup.rs), to build the executable
 - [Camofox](https://github.com/thoriqakbar0/camofox-browser), which downloads its own Camoufox Firefox during installation
 
-In a December 2026 install, Camoufox was a download of about 1 GB and used 2.4 GB on disk. The full setup has been tested only on macOS ARM64.
+In a December 2026 install, Camoufox was a download of about 1.3 GB and used 2.4 GB on disk. The full setup has been tested only on macOS ARM64.
 
 ## Quick start
 
